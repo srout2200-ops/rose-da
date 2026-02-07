@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Mithi 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: radial-gradient(circle at top, #ffd1dc, #ff5c8a);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI', sans-serif;
+  overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  color:#ff2e63;
+  animation: floatUp 6s linear infinite;
+  opacity:0.6;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* Question box */
+.question-box{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  max-width:360px;
+  animation: pop 1s ease;
+}
+@keyframes pop{
+  from{transform:scale(0.5);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+.cat{
+  font-size:70px;
+}
+
+h2{
+  color:#ff2e63;
+  margin-bottom:20px;
+}
+
+button{
+  padding:10px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#yes{
+  background:#ff5c8a;
+  color:white;
+}
+
+#no{
+  background:#ccc;
+  position:relative;
+}
+
+/* Rose Card */
+.card{
+  display:none;
+  background:rgba(255,255,255,0.95);
+  padding:35px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  max-width:380px;
+  animation: pop 1s ease;
+}
+
+.rose{
+  font-size:65px;
+}
+
+h1{
+  color:#e6005c;
+}
+
+.name{
+  font-size:26px;
+  color:#ff1744;
+  font-weight:bold;
+}
+
+p{
+  font-size:17px;
+  color:#444;
+  line-height:1.6;
+}
+
+.from{
+  margin-top:20px;
+  color:#e6005c;
+  font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* Hearts */
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*3+3)+"s";
+  h.style.fontSize=(Math.random()*15+15)+"px";
+  document.body.appendChild(h);
+}
+
+/* NO button runs away */
+function moveNo(){
+  let no=document.getElementById("no");
+  no.style.position="absolute";
+  no.style.left=Math.random()*80+"%";
+  no.style.top=Math.random()*80+"%";
+}
+
+/* YES shows card */
+function showCard(){
+  document.querySelector(".question-box").style.display="none";
+  document.querySelector(".card").style.display="block";
+}
+</script>
+
+<div class="question-box">
+  <div class="cat">🐱💗</div>
+ <h2>Do you love me as much as I love you?</h2>
+  <button id="yes" onclick="showCard()">Yes 💖</button>
+  <button id="no" onclick="moveNo()">No 🙈</button>
+</div>
+
+<div class="card">
+  <div class="rose">🌹</div>
+  <h1>Happy Rose Day</h1>
+  <div class="name">My Princess Mithi 👑</div>
+
+  <p>
+    Yeh rose sirf ek phool nahi hai,<br>
+    yeh meri feelings ka symbol hai 💖<br><br>
+
+    Mithi, tum meri smile ki wajah ho,<br>
+    meri har dua ka sabse khoobsurat jawab ho ✨<br><br>
+
+    <b>I love you more than you can ever imagine 🥰</b>
+  </p>
+
+  <div class="from">
+    — Always yours,<br>
+    Rahul 🌸
+  </div>
+</div>
+
+</body>
+</html>
